@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08785d">
+  <meta name="description" content="ReUse - Give reusable materials a second life.">
+  <title>ReUse | Community Reuse Platform</title>
+  <style>
+    :root{--green:#08785d;--green2:#0a9670;--mint:#e8f7ef;--ink:#1c3029;--muted:#718078;--line:#e1ebe5;--bg:#f4f8f6}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .wrap{max-width:1160px;margin:auto;padding:0 22px 30px}
+    header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px}.logo{background:var(--green);color:#fff;border-radius:12px;padding:10px;font-size:22px}
+    .brand strong{font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .userbox{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:30px;padding:8px 13px}
+    .userbox input{width:135px;border:0;outline:0}
+    .hero{padding:38px 0 27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .eyebrow{font-size:10px;letter-spacing:1.4px;color:var(--green);font-weight:bold}
+    h1{font-size:clamp(28px,4vw,43px);line-height:1.15;max-width:650px;margin:10px 0}
+    h1 em{color:var(--green);font-style:normal}.hero p{color:var(--muted);font-size:14px;line-height:1.6}
+    .hero-art{min-width:165px;height:125px;border-radius:20px;background:#def3e7;color:var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:34px}
+    .hero-art small{font-size:11px;font-weight:bold}
+    nav{display:flex;gap:6px;background:#e6efea;padding:6px;border-radius:12px;width:max-content;max-width:100%;margin-bottom:20px;overflow:auto}
+    nav button{border:0;background:transparent;color:#5d7066;padding:11px 16px;border-radius:8px;font-size:12px;font-weight:bold;white-space:nowrap}
+    nav button.active{background:var(--green);color:#fff}
+    .notice{padding:11px 14px;background:var(--mint);color:var(--green);border-radius:9px;margin:0 0 16px;font-size:13px;display:none}
+    .notice.error{background:#fff0ed;color:#a33c2e}
+    .layout{display:grid;grid-template-columns:1.3fr .8fr;gap:18px}
+    .panel,.side{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}
+    .side{background:#eff9f3}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    h2{font-size:22px;margin:5px 0}.heading-icon{font-size:24px;color:var(--green)}
+    form{display:flex;flex-direction:column;gap:13px}
+    label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:bold;color:#42564d}
+    input,textarea,select{width:100%;border:1px solid #dce7e1;border-radius:8px;padding:11px;background:#fff;outline-color:var(--green)}
+    textarea{min-height:76px;resize:vertical}
+    .upload-area{border:1.5px dashed #82cfae;border-radius:12px;background:#f4fcf7;padding:13px;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .upload{width:100%;min-height:105px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:var(--green);cursor:pointer;overflow:hidden;text-align:center}
+    .upload input,.camera-input{display:none}.upload img{max-height:180px;max-width:100%;object-fit:contain}.upload small{font-weight:normal;color:#829188}
+    .camera-option{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.camera-option small{font-size:11px;color:#819087;text-align:center}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn{border:0;border-radius:8px;padding:11px 14px;font-size:12px;font-weight:bold}
+    .primary{background:var(--green);color:white}.secondary{background:#e5f5ec;color:var(--green)}.danger{background:#fff0ed;color:#a33c2e}
+    .primary:disabled{opacity:.55;cursor:not-allowed}
+    .side p{font-size:12px;line-height:1.6;color:var(--muted);margin:18px 0}.side b{color:#2b463a}
+    .hint{font-size:11px;line-height:1.5;color:#819087;margin-top:12px}
+    .toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+    .browse-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+    .browse-tabs button{border:1px solid var(--line);background:#fff;color:#52665b;border-radius:20px;padding:9px 13px;font-size:11px;font-weight:bold}
+    .browse-tabs button.active{background:var(--green);border-color:var(--green);color:#fff}
+    .browse-intro{font-size:12px;color:var(--muted);margin:-8px 0 16px;line-height:1.5}
+    .filters{display:flex;gap:10px;flex:1;justify-content:flex-end;max-width:760px;flex-wrap:wrap}.filters select{width:170px;flex:none}
+    .cat{background:#fff4d6;color:#8a5a00}.price-tag{font-weight:bold;color:var(--green)}
+    #price::-webkit-outer-spin-button,#price::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}#price{-moz-appearance:textfield;appearance:textfield}
+    .search{max-width:290px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .item{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+    .photo{height:165px;width:100%;object-fit:cover;background:#eaf4ee;display:block}.no-photo{height:165px;display:grid;place-items:center;background:#eaf4ee;color:#7c9c8a;font-size:35px}
+    .item-body{padding:13px}.item-title{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+    .item h3{font-size:15px;margin:0}.tag{font-size:9px;border-radius:20px;padding:5px 7px;background:#e4f5eb;color:var(--green);text-transform:capitalize}
+    .tag.reused{background:#e9edff;color:#4058a6}.tag.sold{background:#fde7e7;color:#a33c2e}.tag.claimed{background:#fff2d9;color:#98620a}
+    .desc{font-size:11px;color:var(--muted);line-height:1.5;min-height:30px}
+    .meta{display:flex;justify-content:space-between;gap:7px;font-size:10px;color:#63766c;margin:9px 0}
+    .interest-list{font-size:10px;color:#63766c;background:#f1faf5;padding:7px;border-radius:6px}
+    .actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.actions .btn{flex:1}
+    .delete{border:0;background:none;color:#9a7772;font-size:10px;padding:9px 0 0}
+    .empty{text-align:center;padding:42px 12px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+    .stat{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}.stat small{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:28px;margin-top:8px}
+    .impact{background:var(--green);color:white;border-radius:14px;padding:22px;display:flex;gap:16px;align-items:center;margin-bottom:17px}
+    .impact strong{display:block;font-size:29px;margin:5px 0}.impact small{color:#c8eddb;font-weight:bold;font-size:10px}.impact p{font-size:11px;color:#e0f3e9;margin:0;line-height:1.5}
+    .activity{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #edf1ee;font-size:12px}
+    .activity small{display:block;color:var(--muted);margin-top:4px}.activity strong{color:var(--green);white-space:nowrap}
+    footer{border-top:1px solid var(--line);margin-top:28px;padding:17px 0;color:#65766d;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:540px){.wrap{padding:0 13px 24px}.hero-art{display:none}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.filters{max-width:none;flex-direction:column;flex-wrap:nowrap}.filters select{width:100%}.search{max-width:none}.userbox input{width:100px}footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo">♻</span><div><strong>ReUse</strong><small>Give materials a second life</small></div></div>
+    <label class="userbox">👤 <input id="userName" placeholder="Your name" aria-label="Your name"></label>
+  </header>
+
+  <section class="hero">
+    <div><span class="eyebrow">COMMUNITY REUSE PLATFORM</span><h1>Turn unused items into <em>new possibilities.</em></h1><p>Share reusable materials, connect with people nearby, and track the impact of reuse.</p></div>
+    <div class="hero-art">🌱<small>Reuse • Share • Restore</small></div>
+  </section>
+
+  <nav>
+    <button class="active" data-tab="add">📷 Add item</button>
+    <button data-tab="browse">♻ Browse items</button>
+    <button data-tab="impact">📊 Impact dashboard</button>
+  </nav>
+  <div id="notice" class="notice" role="status"></div>
+
+  <section id="add" class="tab">
+    <div class="layout">
+      <div class="panel">
+        <div class="heading"><div><span class="eyebrow">CONTRIBUTE TO THE COMMUNITY</span><h2>List a reusable item</h2></div><span class="heading-icon">＋</span></div>
+        <form id="itemForm">
+          <div class="upload-area">
+            <label class="upload" for="itemImage" id="uploadBox"><span style="font-size:30px">☁</span><b>Choose an item photograph</b><small>PNG, JPG or WEBP</small><input id="itemImage" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+            <div class="camera-option"><button class="btn secondary" type="button" id="scanCameraBtn">📷 Scan with camera</button><input class="camera-input" id="cameraImage" type="file" accept="image/png,image/jpeg,image/webp" capture="environment"><small>Or take a photo using your camera</small></div>
+          </div>
+          <label>Item name<input id="itemName" required maxlength="100" placeholder="e.g. Wooden storage box"></label>
+          <label>Description<textarea id="description" maxlength="1000" placeholder="Describe material, size and useful details."></textarea></label>
+          <div class="two">
+            <label>Condition
+              <select id="condition">
+                <option>Good</option><option>Fair</option><option>Damaged</option><option>Completely damaged</option><option value="Not applicable" hidden>Not applicable</option>
+              </select>
+            </label>
+            <label>Location<input id="location" required maxlength="160" placeholder="Area, city"></label>
+          </div>
+
+          <div class="two">
+            <label>Category
+              <select id="category" required>
+                <option value="" disabled selected>Select a category</option>
+                <option>Metal</option><option>Wood</option><option>Glass</option><option>Plastics</option><option>Electrical waste</option><option>Hazardous waste</option><option>Others</option>
+              </select>
+            </label>
+            <label>Total weight (kg)<input id="weight" type="number" min="0.01" step="0.01" required placeholder="e.g. 2.5"></label>
+          </div>
+          <label>Price (₹)<input id="price" type="number" min="0" step="0.01" placeholder="Enter 0 or leave empty if free"></label>
+
+          <div class="two">
+            <label>Quantity (if applicable)<input id="quantity" type="number" min="1" step="1" placeholder="e.g. 10"></label>
+            <label>Contact (phone / email)<input id="contact" maxlength="80" placeholder="Optional, shown to buyers"></label>
+          </div>
+          <button class="btn secondary" type="button" id="gpsBtn">📍 Pin my current location (for nearby search)</button>
+          <p id="hazNote" class="hint" hidden style="color:#a33c2e;font-weight:bold;margin:0">☣ Hazardous waste is listed under Safe disposal only and cannot be sold. It must go to an authorised facility.</p>
+
+          <div id="damagedFields" class="panel" style="padding:15px;background:#fff8ef;border-color:#f0d8b6" hidden>
+            <span class="eyebrow" style="color:#98620a">DAMAGED ITEM DETAILS</span>
+            <p class="hint" style="margin:6px 0 12px">Tell the community what is damaged and how it could be handled.</p>
+            <label>Damage description
+              <textarea id="damageDescription" maxlength="500" placeholder="e.g. One leg of the chair is broken; surface has scratches."></textarea>
+            </label>
+            <div class="two" style="margin-top:12px">
+              <label>Recommended action
+                <select id="recommendedAction">
+                  <option value="Repair">Repair</option>
+                  <option value="Upcycling">Upcycling</option>
+                  <option value="Recycling">Recycling</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div id="recoveryFields" class="panel" style="padding:15px;background:#f2f8ff;border-color:#cbdcf2" hidden>
+            <span class="eyebrow" style="color:#4058a6">COMPLETELY DAMAGED ITEM DETAILS</span>
+            <p class="hint" style="margin:6px 0 12px">For items that cannot be repaired or reused, select where they should go next.</p>
+            <div class="two">
+              <label>Recovery destination
+                <select id="recoveryPathway"><option value="Recycling">Send for recycling</option><option value="Sell as scrap">Sell as scrap</option><option value="Bulk collection">Bulk collection</option><option value="Safe disposal">Safe disposal</option></select>
+              </label>
+            </div>
+          </div>
+          <button class="btn primary" id="submitBtn" type="submit">Add item to community</button>
+        </form>
+        <p class="hint">Please provide an accurate condition and location so others can assess the item.</p>
+      </div>
+      <aside class="side">
+        <span class="eyebrow">HOW IT WORKS</span><h2>Small actions, shared impact.</h2>
+        <p><b>01 · List an item</b><br>Upload a photograph and describe its condition and location.</p>
+        <p><b>02 · Connect locally</b><br>Community members can express interest in available items.</p>
+        <p><b>03 · Confirm reuse</b><br>Update the status when the item has found a new use.</p>
+        <p class="hint">CO₂ values shown in this prototype are illustrative estimates, not verified measurements.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="browse" class="tab" hidden>
+    <div class="toolbar"><div><span class="eyebrow">COMMUNITY LISTINGS</span><h2>Browse materials</h2></div><div class="filters"><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Metal</option><option>Wood</option><option>Glass</option><option>Plastics</option><option>Electrical waste</option><option>Hazardous waste</option><option>Others</option></select><select id="radius" aria-label="Distance"><option value="0">Any distance</option><option value="5">Within 5 km</option><option value="25">Within 25 km</option><option value="100">Within 100 km</option></select><button class="btn secondary" id="nearBtn" type="button">📍 Near me</button><input class="search" id="searchInput" placeholder="Search items, category or location"></div></div>
+    <div class="browse-tabs" id="browseTabs" aria-label="Browse categories">
+      <button class="active" data-filter="all">All listings</button>
+      <button data-filter="repair">Repair &amp; reuse</button>
+      <button data-filter="scrap">Sell as scrap</button>
+      <button data-filter="recycling">Recycling</button>
+      <button data-filter="bulk">Bulk collection</button>
+      <button data-filter="disposal">Safe disposal</button>
+    </div>
+    <p class="browse-intro" id="browseIntro">Browse items shared by your community, including repairable products and completely damaged materials.</p>
+    <div id="itemGrid" class="grid"></div>
+  </section>
+
+  <section id="impact" class="tab" hidden>
+    <div class="heading"><div><span class="eyebrow">COMMUNITY PROGRESS</span><h2>Environmental impact</h2><p class="hint">Summary of item records in this application.</p></div><span class="heading-icon">🌍</span></div>
+    <div class="stats">
+      <div class="stat"><small>Items listed</small><strong id="totalCount">0</strong></div>
+      <div class="stat"><small>Available</small><strong id="availableCount">0</strong></div>
+      <div class="stat"><small>People interested</small><strong id="interestCount">0</strong></div>
+      <div class="stat"><small>Reuse confirmations</small><strong id="reusedCount">0</strong></div>
+      <div class="stat"><small>Damaged items</small><strong id="damagedCount">0</strong></div>
+      <div class="stat"><small>Repair</small><strong id="repairCount">0</strong></div>
+      <div class="stat"><small>Upcycling</small><strong id="upcyclingCount">0</strong></div>
+      <div class="stat"><small>Recycling</small><strong id="recyclingCount">0</strong></div>
+    </div>
+    <div class="impact"><span style="font-size:35px">🍃</span><div><small>ESTIMATED CO₂ SAVINGS</small><strong id="co2Count">0.0 kg</strong><p>Estimated from weight and material using US EPA WARM v16 recycling factors (vs. landfilling). Hazardous waste and Others have no recovery credit.</p></div></div>
+    <div class="panel" style="margin-bottom:17px"><h3>Weight listed by category</h3><div id="weightByCat" class="hint"></div></div>
+    <div class="panel"><h3>Reuse activity</h3><div id="activityList" class="hint">No items marked as reused yet.</div></div>
+  </section>
+  <footer><span>ReUse Community Platform</span></footer>
+</div>
+
+<script>
+/*
+  BACKEND CONNECTION:
+  1. Keep API_BASE empty to use local demo storage.
+  2. When your backend is running, set it to: http://localhost:5000/api
+  3. Expected routes:
+     GET    /items
+     POST   /items                  multipart/form-data with image field
+     POST   /items/:id/interest     JSON { "userName": "..." }
+     POST   /items/:id/offer        JSON { "userName": "...", "amount": 100 }
+     (see server.js: Express + SQLite; set API_BASE = "http://localhost:5000/api")
+     PATCH  /items/:id              JSON { "reuseStatus": "reused" }
+     DELETE /items/:id
+  Damaged-item fields: damageDescription, recommendedAction, recoveryPathway.
+  Backend should return item objects using the fields in normalizeItem().
+*/
+const API_BASE = "/api"; // backend runs on the same address (see main.py)
+const STORAGE_KEY = "reuse-platform-items-v1";
+const DEMO_CO2_PER_REUSE_KG = 4.5; // Demo only; calculate verified impact on the server.
+let items = [];
+let selectedFile = null;
+let previewUrl = "";
+
+const $ = id => document.getElementById(id);
+const currentUser = () => $("userName").value.trim();
+
+function showNotice(message, isError=false) {
+  const box=$("notice"); box.textContent=message; box.className="notice"+(isError?" error":""); box.style.display="block";
+  clearTimeout(showNotice.timer); showNotice.timer=setTimeout(()=>box.style.display="none",4500);
+}
+function localRead(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");}catch{return [];}}
+function localWrite(){localStorage.setItem(STORAGE_KEY,JSON.stringify(items));}
+function escapeHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function normalizeItem(x){
+  return {
+    id:String(x.id ?? x._id ?? crypto.randomUUID()),
+    uploadedBy:x.uploadedBy ?? "",
+    name:x.name ?? "",
+    description:x.description ?? "",
+    imageUrl:x.imageUrl ?? x.image_url ?? "",
+    condition:x.condition ?? "Good",
+    damageDescription:x.damageDescription ?? "",
+    recommendedAction:x.recommendedAction ?? "",
+    recoveryPathway:x.recoveryPathway ?? "Recycling",
+    location:x.location ?? "",
+    category:x.category ?? "Others",
+    weightKg:Number(x.weightKg ?? 0),
+    price:Number(x.price ?? 0),
+    quantity:Number(x.quantity ?? 1)||1,
+    contact:x.contact ?? "",
+    lat:x.lat!=null?Number(x.lat):null,
+    lng:x.lng!=null?Number(x.lng):null,
+    offers:Array.isArray(x.offers)?x.offers:[],
+    interestedUsers:Array.isArray(x.interestedUsers)?x.interestedUsers:[],
+    reuseStatus:x.reuseStatus ?? "available",
+    co2SavedKg:Number(x.co2SavedKg ?? DEMO_CO2_PER_REUSE_KG),
+    createdAt:x.createdAt ?? new Date().toISOString(),
+    material:x.material ?? "", reuseScore:x.reuseScore ?? null, bestUse:x.bestUse ?? "", aiNotes:x.aiNotes ?? ""
+  };
+}
+async function apiRequest(path, options={}) {
+  const response=await fetch(API_BASE+path,options);
+  if(!response.ok){const detail=await response.text();throw new Error(detail||`Server error ${response.status}`);}
+  if(response.status===204)return null;
+  return response.json();
+}
+async function loadItems(){
+  if(API_BASE){items=(await apiRequest("/items")).map(normalizeItem);}
+  else{items=localRead().map(normalizeItem);}
+  renderAll();
+}
+function switchTab(tab){
+  document.querySelectorAll(".tab").forEach(el=>el.hidden=el.id!==tab);
+  document.querySelectorAll("nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.tab===tab));
+  if(tab==="browse")renderItems(); if(tab==="impact")renderImpact();
+}
+document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>switchTab(btn.dataset.tab)));
+
+$("userName").value=localStorage.getItem("reuse-user-name")||"";
+$("userName").addEventListener("input",()=>localStorage.setItem("reuse-user-name",$("userName").value));
+
+function toggleDamagedFields(){
+  const haz=$("category").value==="Hazardous waste";
+  $("condition").disabled=haz;
+  $("price").disabled=haz;
+  if(haz){$("price").value="";$("price").placeholder="Not applicable for hazardous waste";}
+  else $("price").placeholder="Enter 0 or leave empty if free";
+  if(haz)$("condition").value="Not applicable";
+  else if($("condition").value==="Not applicable")$("condition").value="Good";
+  const condition=$("condition").value;
+  const damaged=condition==="Damaged";
+  const fullyDamaged=condition==="Completely damaged";
+  $("damagedFields").hidden=!(damaged||fullyDamaged);
+  $("recommendedAction").closest("label").hidden=!damaged;
+  $("damageDescription").required=damaged || fullyDamaged;
+  $("recoveryFields").hidden=!fullyDamaged;
+}
+$("condition").addEventListener("change",toggleDamagedFields);
+$("category").addEventListener("change",toggleDamagedFields);
+toggleDamagedFields();
+
+function imageChanged(e){
+  const chosen=e.target.files?.[0]||null;
+  if(!chosen)return;
+  selectedFile=chosen;
+  if(previewUrl)URL.revokeObjectURL(previewUrl);
+  previewUrl=URL.createObjectURL(selectedFile);
+  $("uploadBox").innerHTML=`<img src="${previewUrl}" alt="Selected item photograph"><b>${escapeHTML(selectedFile.name)}</b><small>Click to choose a different photograph</small><input id="itemImage" type="file" accept="image/png,image/jpeg,image/webp">`;
+  $("itemImage").addEventListener("change",imageChanged);
+  suggestCategory();
+  // Clear the camera input so the same photo can be captured again if needed.
+  if(e.target.id==="cameraImage")e.target.value="";
+}
+$("itemImage").addEventListener("change",imageChanged);
+$("scanCameraBtn").addEventListener("click",()=>$("cameraImage").click());
+$("cameraImage").addEventListener("change",imageChanged);
+
+$("itemForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const user=currentUser();
+  if(!user){showNotice("Please enter your name in the top-right corner.",true);return;}
+  if(!selectedFile){showNotice("Please choose an item photograph.",true);return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(selectedFile.type)){showNotice("Please upload a JPG, PNG or WEBP image.",true);return;}
+  if(selectedFile.size>5*1024*1024){showNotice("Image must be smaller than 5 MB.",true);return;}
+  if(!$("category").value){showNotice("Please select a category.",true);return;}
+  const weightKg=parseFloat($("weight").value);
+  if(!(weightKg>0)){showNotice("Please enter a valid weight in kg.",true);return;}
+  const price=$("price").value===""?0:parseFloat($("price").value);
+  if(isNaN(price)||price<0){showNotice("Price cannot be negative.",true);return;}
+  const condition=$("condition").value;
+  if((condition==="Damaged" || condition==="Completely damaged") && !$("damageDescription").value.trim()){
+    showNotice("Please describe the damage before listing this item.",true);return;
+  }
+  const data={
+    uploadedBy:user,
+    name:$("itemName").value.trim(),
+    description:$("description").value.trim(),
+    condition,
+    damageDescription:(condition==="Damaged" || condition==="Completely damaged")?$("damageDescription").value.trim():"",
+    recommendedAction:condition==="Damaged"?$("recommendedAction").value:"",
+    recoveryPathway:condition==="Completely damaged"?$("recoveryPathway").value:"",
+    location:$("location").value.trim(),
+    category:$("category").value,
+    weightKg,
+    price,
+    quantity:Math.max(1,parseInt($("quantity").value)||1),
+    contact:$("contact").value.trim(),
+    ...(coords?{lat:coords.lat,lng:coords.lng}:{}),
+    co2SavedKg:+co2For($("category").value,weightKg).toFixed(2)
+  };
+  $("submitBtn").disabled=true; $("submitBtn").textContent="Saving...";
+  try{
+    let created;
+    if(API_BASE){
+      const fd=new FormData();Object.entries(data).forEach(([k,v])=>fd.append(k,String(v)));fd.append("image",selectedFile);
+      created=normalizeItem(await apiRequest("/items",{method:"POST",body:fd}));
+    }else{
+      const imageUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error("Could not read image."));r.readAsDataURL(selectedFile);});
+      created=normalizeItem({...data,imageUrl,id:crypto.randomUUID(),interestedUsers:[],reuseStatus:"available",createdAt:new Date().toISOString()});
+      items.unshift(created);localWrite();
+    }
+    if(API_BASE)items.unshift(created);
+    $("itemForm").reset();selectedFile=null;coords=null;$("gpsBtn").textContent="📍 Pin my current location (for nearby search)";$("hazNote").hidden=true;toggleDamagedFields();
+    if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl="";
+    $("uploadBox").innerHTML=`<span style="font-size:30px">☁</span><b>Choose an item photograph</b><small>PNG, JPG or WEBP</small><input id="itemImage" type="file" accept="image/png,image/jpeg,image/webp" required>`;
+    $("itemImage").addEventListener("change",imageChanged);$("cameraImage").value="";
+    showNotice("Your item has been listed successfully.");renderAll();switchTab("browse");
+  }catch(err){showNotice(err.message||"Unable to save item.",true);}
+  finally{$("submitBtn").disabled=false;$("submitBtn").textContent="Add item to community";}
+});
+
+
+async function expressInterest(id){
+  const user=currentUser();if(!user){showNotice("Enter your name before expressing interest.",true);return;}
+  try{
+    if(API_BASE){
+      const updated=normalizeItem(await apiRequest(`/items/${encodeURIComponent(id)}/interest`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userName:user})}));
+      items=items.map(x=>x.id===id?updated:x);
+    }else{
+      items=items.map(x=>x.id===id&&!x.interestedUsers.includes(user)?{...x,interestedUsers:[...x.interestedUsers,user]}:x);localWrite();
+    }
+    showNotice("Your interest has been recorded.");renderAll();
+  }catch(err){showNotice(err.message||"Could not record interest.",true);}
+}
+async function confirmReuse(id){
+  const item=items.find(x=>x.id===id);if(!item)return;
+  if(!confirm(`Confirm that "${item.name}" has been successfully reused?`))return;
+  try{
+    if(API_BASE){
+      const updated=normalizeItem(await apiRequest(`/items/${encodeURIComponent(id)}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({reuseStatus:"reused"})}));
+      items=items.map(x=>x.id===id?updated:x);
+    }else{items=items.map(x=>x.id===id?{...x,reuseStatus:"reused"}:x);localWrite();}
+    showNotice("Reuse confirmed. Estimated impact updated.");renderAll();
+  }catch(err){showNotice(err.message||"Could not update status.",true);}
+}
+async function deleteItem(id){
+  const item=items.find(x=>x.id===id);if(!item)return;
+  if(!confirm(`Delete the listing "${item.name}"?`))return;
+  try{
+    if(API_BASE)await apiRequest(`/items/${encodeURIComponent(id)}`,{method:"DELETE"});
+    items=items.filter(x=>x.id!==id);if(!API_BASE)localWrite();
+    showNotice("Listing deleted.");renderAll();
+  }catch(err){showNotice(err.message||"Could not delete listing.",true);}
+}
+/* CO2 data: US EPA WARM v16 (Dec 2023), MTCO2e per short ton: [net recycling, net landfilling].
+   Savings = landfilling - recycling, converted to kg CO2e per kg (x1000 / 907.185).
+   Metal = WARM "mixed metals" (65% steel cans, 35% aluminium cans); Plastics = 40% HDPE + 60% PET mix;
+   Electrical = WARM "mixed electronics"; Glass = container glass; Wood = dimensional lumber (WARM v13 values, incl. forest carbon).
+   Hazardous waste and Others: no recovery credit (0). Recycling is used as the conservative route; reuse usually saves more. */
+const CO2_DATA={"Metal":[-4.39,0.02],"Glass":[-0.28,0.02],"Plastics":[-0.928,0.02],"Electrical waste":[-0.90,0.02],"Wood":[-2.46,-0.98],"Hazardous waste":[0,0],"Others":[0,0]};
+const co2PerKg=cat=>{const d=CO2_DATA[cat]||[0,0];return Math.max(0,(d[1]-d[0])*1000/907.185);};
+const co2For=(cat,kg)=>co2PerKg(cat)*kg;
+const co2Of=x=>x.weightKg>0?co2For(x.category,x.weightKg):Number(x.co2SavedKg||0);
+let userPos=null,coords=null,mobilenetModel;
+const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lng-a.lng)*r/2)**2;return 12742*Math.asin(Math.sqrt(h));};
+const getPos=()=>new Promise((res,rej)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),()=>rej(new Error("Location permission denied.")),{timeout:10000}):rej(new Error("Geolocation not supported.")));
+$("gpsBtn").addEventListener("click",async()=>{try{coords=await getPos();$("gpsBtn").textContent="✓ Location pinned";}catch(e){showNotice(e.message,true);}});
+$("nearBtn").addEventListener("click",async()=>{
+  if(userPos){userPos=null;$("nearBtn").textContent="📍 Near me";renderItems();return;}
+  try{userPos=await getPos();$("nearBtn").textContent="✕ Clear near me";showNotice("Sorted by distance. Items without a pinned location appear last (or are hidden when a distance limit is set).");renderItems();}
+  catch(e){showNotice(e.message,true);}
+});
+$("category").addEventListener("change",()=>{$("hazNote").hidden=$("category").value!=="Hazardous waste";});
+const LABEL_MAP=[[/syringe|pill|lighter|aerosol|spray|battery|paint|chemical|oil filter|fluorescent/,"Hazardous waste"],[/laptop|notebook|monitor|television|screen|remote control|cellular|mobile|keyboard|computer mouse|radio|printer|microwave|toaster|hair dryer|speaker|modem|router|calculator|projector|electric|ipod/,"Electrical waste"],[/beer bottle|wine bottle|vase|goblet|beaker|jar|perfume|glass/,"Glass"],[/water bottle|pop bottle|bucket|plastic|ashcan|trash|bin\b|tub|jug|toy|crate|basket|pail/,"Plastics"],[/chair|table|desk|cabinet|wardrobe|plank|barrel|chest|bookcase|stool|bench|wooden|drawer|rocker|crib/,"Wood"],[/\bcan\b|tin|wrench|hammer|nail|screw|chain|padlock|bolt|pan\b|wok|cleaver|ladle|iron|steel|hook|pot\b/,"Metal"]];
+const loadScript=u=>new Promise((res,rej)=>{const t=document.createElement("script");t.src=u;t.onload=res;t.onerror=()=>rej(new Error("offline"));document.head.appendChild(t);});
+async function suggestCategory(){
+  const img=document.querySelector("#uploadBox img");if(!img)return;
+  try{
+    showNotice("Analysing photo to suggest a category...");
+    if(!mobilenetModel){await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0");await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1");mobilenetModel=await mobilenet.load();}
+    await img.decode().catch(()=>{});
+    const preds=await mobilenetModel.classify(img,5);
+    for(const p of preds){
+      const hit=LABEL_MAP.find(([re])=>re.test(p.className.toLowerCase()));
+      if(hit){if(!$("category").value){$("category").value=hit[1];$("category").dispatchEvent(new Event("change"));}
+        showNotice(`Suggested category: ${hit[1]} (looks like "${p.className.split(",")[0]}"). You can change it.`);return;}
+    }
+    showNotice(`Could not match a category (looks like "${preds[0].className.split(",")[0]}"). Please choose one.`);
+  }catch{showNotice("Photo suggestion needs an internet connection. Please choose a category.",true);}
+}
+function contactSeller(id){
+  const x=items.find(i=>i.id===id);if(!x)return;
+  if(!x.contact){showNotice(`${x.uploadedBy} has not added contact details. Express interest or make an offer instead.`,true);return;}
+  const d=x.contact.replace(/\D/g,"");
+  if(!x.contact.includes("@")&&d.length>=10)window.open(`https://wa.me/${d.length===10?"91"+d:d}`,"_blank");
+  else showNotice(`Contact ${x.uploadedBy}: ${x.contact}`);
+}
+async function makeOffer(id){
+  const user=currentUser();if(!user){showNotice("Enter your name before making an offer.",true);return;}
+  const item=items.find(x=>x.id===id);if(!item)return;
+  const raw=prompt(`Your offer for "${item.name}" in ₹ (asking: ${formatPrice(item.price)}):`);if(raw===null)return;
+  const amount=parseFloat(raw);if(!(amount>=0)){showNotice("Enter a valid amount.",true);return;}
+  try{
+    if(API_BASE){const u=normalizeItem(await apiRequest(`/items/${encodeURIComponent(id)}/offer`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userName:user,amount})}));items=items.map(x=>x.id===id?u:x);}
+    else{items=items.map(x=>x.id===id?{...x,offers:[...x.offers,{user,amount}]}:x);localWrite();}
+    showNotice("Your offer has been sent to the seller.");renderAll();
+  }catch(err){showNotice(err.message||"Could not send offer.",true);}
+}
+async function markSold(id){
+  const item=items.find(x=>x.id===id);if(!item||!confirm(`Mark "${item.name}" as sold?`))return;
+  try{
+    if(API_BASE){const u=normalizeItem(await apiRequest(`/items/${encodeURIComponent(id)}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({reuseStatus:"sold"})}));items=items.map(x=>x.id===id?u:x);}
+    else{items=items.map(x=>x.id===id?{...x,reuseStatus:"sold"}:x);localWrite();}
+    showNotice("Marked as sold. Impact updated.");renderAll();
+  }catch(err){showNotice(err.message||"Could not update status.",true);}
+}
+let activeBrowseFilter="all";
+const formatPrice=p=>Number(p)>0?"₹"+Number(p).toLocaleString("en-IN",{maximumFractionDigits:2}):"Free";
+const browseDescriptions={all:"Browse items shared by your community, including repairable products and completely damaged materials.",repair:"Items that may be repaired, restored or reused by another community member.",scrap:"Completely damaged items listed for scrap buyers and approved material collectors.",recycling:"Materials listed for recycling through suitable recycling partners.",bulk:"Bulk lots: items over 10 kg and items listed for bulk collection.",disposal:"Items that need safe handling through an authorized facility. All hazardous waste is listed here."};
+function setBrowseFilter(filter){
+  activeBrowseFilter=filter;
+  document.querySelectorAll("#browseTabs button").forEach(btn=>btn.classList.toggle("active",btn.dataset.filter===filter));
+  $("browseIntro").textContent=browseDescriptions[filter]||browseDescriptions.all;
+  renderItems();
+}
+document.querySelectorAll("#browseTabs button").forEach(btn=>btn.addEventListener("click",()=>setBrowseFilter(btn.dataset.filter)));
+function renderItems(){
+  const q=$("searchInput").value.toLowerCase().trim();
+  let filtered=items.filter(x=>`${x.name} ${x.location} ${x.description} ${x.damageDescription} ${x.recommendedAction} ${x.recoveryPathway} ${x.category} ${x.uploadedBy}`.toLowerCase().includes(q));
+  const cat=$("categoryFilter").value;
+  if(cat!=="all")filtered=filtered.filter(x=>x.category===cat);
+  filtered=filtered.map(x=>({...x,_km:userPos&&x.lat!=null?km(userPos,x):null}));
+  const rad=parseFloat($("radius").value);
+  if(userPos&&rad)filtered=filtered.filter(x=>x._km!=null&&x._km<=rad);
+  if(userPos)filtered.sort((a,b)=>(a._km??1e9)-(b._km??1e9));
+  filtered=filtered.filter(x=>{
+    const full=x.condition==="Completely damaged";
+    const path=(x.recoveryPathway||"").toLowerCase();
+    const haz=x.category==="Hazardous waste";
+    if(activeBrowseFilter==="repair")return !haz && !full && (x.condition==="Good" || x.condition==="Fair" || x.recommendedAction==="Repair" || x.recommendedAction==="Upcycling");
+    if(activeBrowseFilter==="scrap")return !haz && full && path==="sell as scrap";
+    if(activeBrowseFilter==="recycling")return !haz && full && path==="recycling";
+    if(activeBrowseFilter==="bulk")return !haz && (x.weightKg>10 || (full && path==="bulk collection"));
+    if(activeBrowseFilter==="disposal")return haz || (full && path==="safe disposal");
+    return true;
+  });
+  $("itemGrid").innerHTML=filtered.length?filtered.map(x=>`
+    <article class="item">
+      ${x.imageUrl?`<img class="photo" src="${escapeHTML(x.imageUrl)}" alt="${escapeHTML(x.name)}">`:`<div class="no-photo">📦</div>`}
+      <div class="item-body">
+        <div class="item-title"><h3>${escapeHTML(x.name)}</h3><span class="tag ${escapeHTML(x.reuseStatus)}">${escapeHTML(x.reuseStatus)}</span></div>
+        <p class="desc">${escapeHTML(x.description||"No description provided.")}</p>
+        ${x.aiNotes?`<p class="desc">🤖 AI: ${escapeHTML(x.material)} · reuse score ${x.reuseScore}/100 · ${escapeHTML(x.bestUse)}. ${escapeHTML(x.aiNotes)}</p>`:""}
+        <div class="meta"><span>👤 ${escapeHTML(x.uploadedBy)}</span><span>📍 ${escapeHTML(x.location)}${x._km!=null?` · ${x._km.toFixed(1)} km`:""}${x.lat!=null?` <a href="https://www.google.com/maps?q=${x.lat},${x.lng}" target="_blank" rel="noopener">map</a>`:""}</span></div>
+        <div class="meta"><span class="tag cat">${escapeHTML(x.category)}</span><span>⚖ ${x.weightKg>0?Number(x.weightKg)+" kg":"—"}${x.quantity>1?` · ${x.quantity} pcs`:""}</span><span class="price-tag">${formatPrice(x.price)}</span>${co2Of(x)>0?`<span>🌱 ${co2Of(x).toFixed(2)} kg CO₂e</span>`:""}</div>
+        <div class="meta"><span>Condition: ${escapeHTML(x.condition)}</span><span>♡ ${x.interestedUsers.length} interested</span></div>
+        ${x.condition==="Damaged"?`
+          <div class="interest-list" style="margin:8px 0;background:#fff7e9;color:#805516">
+            <b>Damage:</b> ${escapeHTML(x.damageDescription||"Not described")}<br>
+            <b>Suggested action:</b> ${escapeHTML(x.recommendedAction||"Not selected")}
+          </div>`:""}
+        ${x.condition==="Completely damaged"?`
+          <div class="interest-list" style="margin:8px 0;background:#eef3ff;color:#4058a6">
+            <b>Destination:</b> ${escapeHTML(x.recoveryPathway||"Not selected")}
+          </div>`:""}
+        ${x.category==="Hazardous waste"?`<div class="interest-list" style="margin:8px 0;background:#fff0ed;color:#a33c2e">☣ Safe disposal only. Authorised facility required.</div>`:""}
+        ${x.offers.length?(()=>{const t=x.offers.reduce((a,o)=>o.amount>a.amount?o:a);return `<div class="interest-list" style="margin:8px 0">💰 ${x.offers.length} offer(s) · highest ₹${t.amount} by ${escapeHTML(t.user)}</div>`;})():""}
+        ${x.interestedUsers.length?`<div class="interest-list">Interested: ${x.interestedUsers.map(escapeHTML).join(", ")}</div>`:""}
+        <div class="actions">
+          ${x.reuseStatus==="available"?`<button class="btn secondary" onclick="expressInterest('${escapeHTML(x.id)}')">♡ Interested</button>`:""}
+          ${x.category==="Hazardous waste"?"":x.condition!=="Completely damaged"?(x.reuseStatus==="available"?`<button class="btn primary" onclick="confirmReuse('${escapeHTML(x.id)}')">Confirm reused</button>`:`<b style="font-size:11px;color:var(--green)">✓ ${x.reuseStatus==="sold"?"Sold":"Reuse confirmed"}</b>`):`<span style="font-size:10px;color:#4058a6">Damaged item listing</span>`}
+          ${x.reuseStatus==="available"?`<button class="btn secondary" onclick="contactSeller('${escapeHTML(x.id)}')">💬 Contact seller</button>`:""}
+          ${x.reuseStatus==="available"&&!x.category.startsWith("Hazardous")&&x.uploadedBy!==currentUser()?`<button class="btn secondary" onclick="makeOffer('${escapeHTML(x.id)}')">💰 Make offer</button>`:""}
+          ${x.reuseStatus==="available"&&!x.category.startsWith("Hazardous")&&x.uploadedBy&&x.uploadedBy===currentUser()?`<button class="btn primary" onclick="markSold('${escapeHTML(x.id)}')">✔ Mark sold</button>`:""}
+        </div>
+        <button class="delete" onclick="deleteItem('${escapeHTML(x.id)}')">Delete listing</button>
+      </div>
+    </article>`).join(""):`<div class="empty" style="grid-column:1/-1"><div style="font-size:30px">♻</div><h3>No items found</h3><p>Add an item or try another search.</p></div>`;
+}
+function renderImpact(){
+  const reused=items.filter(x=>x.reuseStatus==="reused"||x.reuseStatus==="sold");
+  $("totalCount").textContent=items.length;
+  $("availableCount").textContent=items.filter(x=>x.reuseStatus==="available").length;
+  $("interestCount").textContent=items.reduce((n,x)=>n+x.interestedUsers.length,0);
+  $("reusedCount").textContent=reused.length;
+  const damaged=items.filter(x=>x.condition==="Damaged" || x.condition==="Completely damaged");
+  $("damagedCount").textContent=damaged.length;
+  $("repairCount").textContent=damaged.filter(x=>x.recommendedAction==="Repair").length;
+  $("upcyclingCount").textContent=damaged.filter(x=>x.recommendedAction==="Upcycling").length;
+  $("recyclingCount").textContent=damaged.filter(x=>x.recommendedAction==="Recycling" || x.recoveryPathway==="Recycling").length;
+  $("co2Count").textContent=reused.reduce((n,x)=>n+co2Of(x),0).toFixed(1)+" kg";
+  const wc={};items.forEach(x=>{wc[x.category]=(wc[x.category]||0)+x.weightKg;});
+  $("weightByCat").innerHTML=Object.entries(wc).filter(e=>e[1]>0).map(([k,v])=>`<div class="activity"><span>${escapeHTML(k)}</span><strong>${v.toFixed(1)} kg</strong></div>`).join("")||"No weights recorded yet.";
+  $("activityList").innerHTML=reused.length?reused.map(x=>`<div class="activity"><span><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.location)} · ${new Date(x.createdAt).toLocaleDateString()}</small></span><strong>+${co2Of(x).toFixed(2)} kg CO₂</strong></div>`).join(""):"No items marked as reused yet.";
+}
+function renderAll(){renderItems();renderImpact();}
+$("searchInput").addEventListener("input",renderItems);
+$("categoryFilter").addEventListener("change",renderItems);
+$("radius").addEventListener("change",renderItems);
+$("userName").addEventListener("input",renderItems);
+
+loadItems().catch(err=>showNotice("Could not load items: "+err.message,true));
+</script>
+</body>
+</html>
